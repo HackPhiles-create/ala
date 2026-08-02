@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #c9184a;
+            --gold: #d4af37;
+            --bg-1: #fff0f3;
+            --bg-2: #e0c3fc;
+            --text-dark: #2b2d42;
+            --text-light: #5c677d;
+            --glass: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23ff4d6d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 10 10, auto;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Background Particles */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Landing Gift Screen */
+        #landing {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Luxurious dark red romantic gradient */
+            background: radial-gradient(circle at center, #800f2f 0%, #2b061e 100%);
+            /* Add faint glowing stars/particles for premium feel */
+            background-image: radial-gradient(circle at center, #800f2f 0%, #2b061e 100%), radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+            display: none; /* Hidden until login */
+        }
+
+        .gift-box {
+            font-size: 8rem;
+            animation: bounceGift 2s infinite, glowGift 2s infinite alternate;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.8));
+        }
+
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-25px) scale(1.05); }
+        }
+        
+        @keyframes glowGift {
+            0% { filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.4)); }
+            100% { filter: drop-shadow(0 0 50px rgba(255, 77, 109, 1)); }
+        }
+
+        .landing-text {
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Layout */
+        .section-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Scroll Animation Class */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--glass-shadow);
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* SECTION 1: Welcome */
+        .typewriter-container {
+            min-height: 100px;
+        }
+        #typewriter-text {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            border-right: 3px solid var(--primary);
+            white-space: pre-wrap;
+            animation: blink 0.75s step-end infinite;
+        }
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        /* SECTION 2: Compliments */
+        .compliment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .compliment-card {
+            background: rgba(255,255,255,0.6);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .compliment-card:hover {
+            transform: translateY(-10px);
+            background: white;
+        }
+
+        /* SECTION 3: Timeline */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: rgba(255, 77, 109, 0.3);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            cursor: pointer;
+        }
+        .timeline-item::after {
+            content: '❤️';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            top: 15px;
+            z-index: 1;
+            font-size: 1.2rem;
+        }
+        .left { left: 0; text-align: right; }
+        .right { left: 50%; text-align: left; }
+        .right::after { left: -12px; }
+        .timeline-content {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .timeline-item:hover .timeline-content {
+            transform: scale(1.05);
+            background: var(--bg-1);
+        }
+
+        /* SECTION 4: Love Meter */
+        .heart-meter-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 2rem auto;
+        }
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: rgba(255, 77, 109, 0.2);
+            stroke-width: 5;
+        }
+        .heart-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to top, var(--primary), var(--secondary));
+            clip-path: path('M100 180C100 180 20 120 20 60C20 25 50 10 75 25C100 40 100 60 100 60C100 60 100 40 125 25C150 10 180 25 180 60C180 120 100 180 100 180Z');
+            transition: height 3s ease-in-out;
+        }
+        #meter-text-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-top: 1rem;
+        }
+        .broken-meter {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* SECTION 7: Love Letter */
+        .envelope-container {
+            width: 300px;
+            height: 200px;
+            background: #fdf0d5;
+            margin: 2rem auto;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .envelope-container:hover { transform: translateY(-10px); }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #e9d5a1;
+            transform-origin: top;
+            transition: transform 0.5s;
+            z-index: 2;
+        }
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            right: 10px;
+            height: 180px;
+            background: white;
+            border-radius: 5px;
+            padding: 2rem;
+            text-align: left;
+            transition: transform 0.8s;
+            z-index: 1;
+            font-family: 'Playfair Display', cursive;
+            opacity: 0;
+        }
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-container.open .letter {
+            transform: translateY(-150px);
+            opacity: 1;
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            height: auto;
+            min-height: 250px;
+        }
+
+        /* SECTION 8: Mini Game */
+        #game-area {
+            width: 100%;
+            height: 400px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed rgba(255, 77, 109, 0.4);
+            margin-top: 2rem;
+            cursor: pointer;
+        }
+        .falling-heart {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            animation: fall 3s linear;
+        }
+        @keyframes fall {
+            from { transform: translateY(-50px); }
+            to { transform: translateY(400px); }
+        }
+        
+        /* SECTION 9: Bucket List */
+        .bucket-list {
+            text-align: left;
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+        .bucket-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .bucket-checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .bucket-item.checked .bucket-checkbox {
+            background: var(--primary);
+        }
+        .bucket-item.checked .bucket-checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+        .bucket-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+
+        /* SECTION 10: Secret Ending */
+        #secret-ending {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        #final-msg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--secondary);
+            color: white;
+            z-index: 2000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            animation: fadeInFinal 2s ease forwards;
+        }
+        
+        @keyframes fadeInFinal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Music Controls */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            z-index: 100;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+            .left::after, .right::after { left: 18px; }
+            h1 { font-size: 2.5rem; }
+        }
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ffdde1, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 1s ease;
+            overflow: hidden; /* Fix UI error with moving button */
+        }
+        #login-screen::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* Beautiful heart pattern background */
+            background-image: radial-gradient(rgba(255, 77, 109, 0.15) 2px, transparent 2px), radial-gradient(rgba(255, 77, 109, 0.15) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            pointer-events: none;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .login-box {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(25px);
+            padding: 3.5rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15), 0 0 40px rgba(255, 77, 109, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            max-width: 450px;
+            width: 90%;
+            animation: floatLoginBox 4s ease-in-out infinite;
+        }
+        @keyframes floatLoginBox {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .login-box::before {
+            content: '❤️';
+            font-size: 4.5rem;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: pulseHeart 1.5s infinite;
+            filter: drop-shadow(0 10px 15px rgba(255, 77, 109, 0.5));
+        }
+        @keyframes pulseHeart {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.15); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        .login-box h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .login-input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 18px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 77, 109, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            outline: none;
+            color: var(--text-dark);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .login-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.2);
+        }
+        .crazy-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .crazy-btn:hover {
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
+        }
+        .move-crazy {
+            animation: moveLR 0.4s ease-in-out 2; /* Runs 2 times then stops */
+        }
+        @keyframes moveLR {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-80px) rotate(-8deg); }
+            75% { transform: translateX(80px) rotate(8deg); }
+            100% { transform: translateX(0); }
+        }
+        #login-error {
+            color: var(--secondary);
+            margin-top: 15px;
+            font-weight: bold;
+            height: 20px;
+        }
+        /* Couple Animation */
+        .couple-animation {
+            font-size: 3.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: -15px;
+            position: relative;
+            z-index: 2;
+        }
+        .boy {
+            animation: moveBoy 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        .girl {
+            animation: bounceGirl 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        .propose-heart {
+            position: absolute;
+            font-size: 1.8rem;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: popHeart 3s ease-in-out infinite;
+        }
+        @keyframes moveBoy {
+            0% { transform: translateX(-40px); }
+            30%, 70% { transform: translateX(5px); }
+            100% { transform: translateX(-40px); }
+        }
+        @keyframes bounceGirl {
+            0%, 20% { transform: translateY(0); }
+            30%, 40% { transform: translateY(-15px); }
+            50%, 100% { transform: translateY(0); }
+        }
+        @keyframes popHeart {
+            0%, 20% { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+            35%, 65% { opacity: 1; transform: translate(-50%, -20px) scale(1.3); }
+            80%, 100% { opacity: 0; transform: translate(-50%, -40px) scale(0.5); }
+        }
+        /* Background Couples */
+        .bg-couple {
+            position: absolute;
+            left: -350px;
+            opacity: 0.25;
+            mix-blend-mode: multiply; /* Removes white background */
+            animation: walkAcross 30s linear infinite;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+        @keyframes walkAcross {
+            0% { transform: translateX(-20vw) translateY(0); }
+            10% { transform: translateX(-6vw) translateY(-10px); }
+            20% { transform: translateX(8vw) translateY(0); }
+            30% { transform: translateX(22vw) translateY(-10px); }
+            40% { transform: translateX(36vw) translateY(0); }
+            50% { transform: translateX(50vw) translateY(-10px); }
+            60% { transform: translateX(64vw) translateY(0); }
+            70% { transform: translateX(78vw) translateY(-10px); }
+            80% { transform: translateX(92vw) translateY(0); }
+            90% { transform: translateX(106vw) translateY(-10px); }
+            100% { transform: translateX(120vw) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <!-- Placeholder audio, you can replace the src with a valid romantic mp3 URL -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" onclick="toggleMusic()">🎵</button>
+
+    <div id="particles"></div>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <!-- Ambient Moving Couples (Image) -->
+        <img src="couple.png" class="bg-couple" style="top: 15%; animation-duration: 25s; width: 250px;">
+        <img src="couple.png" class="bg-couple" style="top: 60%; animation-duration: 35s; width: 200px; animation-delay: -10s; filter: hue-rotate(45deg);">
+        <img src="couple.png" class="bg-couple" style="top: -5%; animation-duration: 45s; width: 350px; animation-delay: -20s; opacity: 0.15;">
+        
+        <div class="login-box">
+            <div class="couple-animation">
+                <span class="boy">🧑</span>
+                <span class="propose-heart">💍</span>
+                <span class="girl">👩</span>
+            </div>
+            <h2>Welcome My Love ❤️</h2>
+            <input type="text" id="login-user" class="login-input" placeholder="Username">
+            <input type="password" id="login-pass" class="login-input" placeholder="Password">
+            <button id="crazy-btn" class="crazy-btn" onmouseover="makeCrazy()" onclick="checkLogin()">Login to My Heart</button>
+            <div id="login-error"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 0: Landing Gift Box -->
+    <div id="landing">
+        <div class="gift-box" onclick="openGift()">🎁</div>
+        <div class="landing-text">I made something special just for you ❤️</div>
+        <button class="btn" onclick="openGift()">Open My Surprise</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" style="display: none;">
+        
+        <!-- SECTION 1: Welcome -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section">
+                <h1 style="font-size: 5rem; margin-bottom: 2rem;">Hi, Bubbu ❤️</h1>
+                <div class="typewriter-container">
+                    <span id="typewriter-text"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Compliments -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section">
+                <h2>Why You're Amazing ✨</h2>
+                <p>Just a few reminders of how perfect you are.</p>
+                <div class="compliment-grid">
+                    <div class="compliment-card">
+                        <h3>Your Smile</h3>
+                        <p>It literally makes my entire day better.</p>
+                    </div>
+                    <div class="compliment-card">
+                        <h3>Your Heart</h3>
+                        <p>You make ordinary moments completely unforgettable.</p>
+                    </div>
+                    <div class="compliment-card">
+                        <h3>Your Presence</h3>
+                        <p>Thank you for just being you. It's more than enough.</p>
+                    </div>
+                    <div class="compliment-card">
+                        <h3>My Favorite</h3>
+                        <p>You are, and always will be, my favorite notification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Timeline -->
+        <div class="section-container">
+            <div class="fade-in-section" style="width: 100%;">
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;">Our Beautiful Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>First Conversation 💬</h3>
+                            <p>The moment everything changed.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>First Date 🌹</h3>
+                            <p>I was so nervous, but you were so perfect.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Favorite Memory 📸</h3>
+                            <p>Laughing until our stomachs hurt.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>Future Adventures ✨</h3>
+                            <p>I can't wait to see where we go next.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: Love Meter -->
+        <div class="section-container" id="meter-section">
+            <div class="glass-card fade-in-section">
+                <h2>How much do I love you? 💖</h2>
+                <button class="btn" onclick="startMeter()">Measure My Love</button>
+                <div class="heart-meter-container">
+                    <svg class="heart-svg" viewBox="0 0 200 200">
+                        <path d="M100 180C100 180 20 120 20 60C20 25 50 10 75 25C100 40 100 60 100 60C100 60 100 40 125 25C150 10 180 25 180 60C180 120 100 180 100 180Z" />
+                    </svg>
+                    <div class="heart-fill" id="love-fill"></div>
+                </div>
+                <div id="meter-text-display">0%</div>
+                <p id="meter-message" style="display: none; font-size: 1.5rem; font-weight: bold; color: var(--primary); margin-top: 1rem;">
+                    My love doesn't fit inside numbers ❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- SECTION 5: Reasons I Love You -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section">
+                <h2>100 Reasons I Love You</h2>
+                <p>Click the button to reveal a reason.</p>
+                <button class="btn" onclick="showReason()">Show Me</button>
+                <div id="reason-display" style="font-size: 1.8rem; font-family: 'Playfair Display', serif; margin-top: 2rem; min-height: 80px; font-style: italic;">
+                    ...
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: Date Generator -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section">
+                <h2>Choose Our Next Date 🥂</h2>
+                <button class="btn" onclick="generateDate()">Spin the Wheel</button>
+                <div id="date-display" style="font-size: 2rem; font-weight: bold; margin-top: 2rem; color: var(--secondary);">
+                    What will it be?
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 7: Love Letter -->
+        <div class="section-container">
+            <div class="fade-in-section">
+                <h2>A Letter For You 💌</h2>
+                <p>Click the envelope to open.</p>
+                <div class="envelope-container" onclick="this.classList.toggle('open')">
+                    <div class="envelope-flap"></div>
+                    <div class="letter">
+                        <h3>My Dearest Bubbu,</h3>
+                        <p style="font-size: 1.1rem; line-height: 1.5; margin-top: 10px;">
+                            Words can't describe how much you mean to me, but I hope this little website shows at least a fraction of it. 
+                            You are my everything.
+                        </p>
+                        <p style="margin-top: 20px; font-weight: bold;">Forever Yours, ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 8: Mini Game -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section" style="width: 100%;">
+                <h2>Catch My Heart 💘</h2>
+                <p>Click the falling hearts to catch them!</p>
+                <button class="btn" id="start-game-btn" onclick="startGame()">Start Game</button>
+                <h3 id="score-display">Score: 0 / 10</h3>
+                <div id="game-area"></div>
+                <h2 id="game-won-msg" style="display: none; color: var(--primary); margin-top: 1rem;">
+                    You already won my heart! ❤️
+                </h2>
+            </div>
+        </div>
+
+        <!-- SECTION 9: Bucket List -->
+        <div class="section-container">
+            <div class="glass-card fade-in-section">
+                <h2>Our Future Together ✈️</h2>
+                <p>Let's check these off one by one.</p>
+                <div class="bucket-list">
+                    <div class="bucket-item" onclick="this.classList.toggle('checked'); fireConfettiSmall(event)">
+                        <div class="bucket-checkbox"></div>
+                        <span>Travel the world together</span>
+                    </div>
+                    <div class="bucket-item" onclick="this.classList.toggle('checked'); fireConfettiSmall(event)">
+                        <div class="bucket-checkbox"></div>
+                        <span>Watch the sunrise</span>
+                    </div>
+                    <div class="bucket-item" onclick="this.classList.toggle('checked'); fireConfettiSmall(event)">
+                        <div class="bucket-checkbox"></div>
+                        <span>Cook a fancy dinner together</span>
+                    </div>
+                    <div class="bucket-item" onclick="this.classList.toggle('checked'); fireConfettiSmall(event)">
+                        <div class="bucket-checkbox"></div>
+                        <span>Take a million silly photos</span>
+                    </div>
+                    <div class="bucket-item" onclick="this.classList.toggle('checked'); fireConfettiSmall(event)">
+                        <div class="bucket-checkbox"></div>
+                        <span>Celebrate every anniversary</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 10: Secret Ending -->
+        <div class="section-container" id="secret-ending">
+            <div class="fade-in-section">
+                <h2 style="font-size: 3rem;">Ready for forever?</h2>
+                <p style="font-size: 1.5rem; margin-bottom: 2rem;">I love you today, tomorrow, and every day after that. ❤️</p>
+                <button class="btn" style="padding: 20px 50px; font-size: 1.5rem;" onclick="triggerSecretEnding()">
+                    Will You Keep Making Memories With Me?
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Secret Ending Overlay -->
+    <div id="final-msg">
+        <div>Best decision ever ❤️</div>
+        <p style="font-size: 1.5rem; margin-top: 2rem; font-family: 'Poppins', sans-serif;">I love you!</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Setup Background Particles
+        const pContainer = document.getElementById('particles');
+        for(let i=0; i<30; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = Math.random() * 6 + 2 + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            pContainer.appendChild(p);
+        }
+
+        // Music Controls
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+        function toggleMusic() {
+            if(isPlaying) {
+                bgMusic.pause();
+                document.getElementById('music-control').innerText = '🔇';
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play prevented:", e));
+                document.getElementById('music-control').innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Landing Gift Opening
+        function openGift() {
+            document.getElementById('landing').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('landing').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                
+                // Try playing music automatically
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    document.getElementById('music-control').innerText = '🎵';
+                }).catch(e => console.log(e));
+
+                typeWriter(); // Start typewriter effect
+                
+                // Trigger confetti burst
+                confetti({
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.6 },
+                    colors: ['#ff4d6d', '#c9184a', '#d4af37']
+                });
+            }, 1000);
+        }
+
+        // Login Logic
+        let crazyCount = 0;
+        function makeCrazy() {
+            const btn = document.getElementById('crazy-btn');
+            // Only make it crazy if fields are empty or wrong, just for fun
+            if (!btn.classList.contains('move-crazy')) {
+                btn.classList.add('move-crazy');
+                setTimeout(() => {
+                    btn.classList.remove('move-crazy');
+                }, 800); // 0.4s * 2 iterations = 800ms
+            }
+        }
+
+        function checkLogin() {
+            const user = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+            const err = document.getElementById('login-error');
+            
+            if (user === "Shuttumani" && pass === "2002") {
+                const loginScreen = document.getElementById('login-screen');
+                loginScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    // Show landing screen
+                    document.getElementById('landing').style.display = 'flex';
+                }, 1000);
+            } else {
+                err.innerText = "Wrong username or password! 🥺";
+                makeCrazy(); // make it crazy on wrong attempt too
+            }
+        }
+
+        // Typewriter Effect
+        const textToType = "This website exists because someone incredibly special came into my life.\nAnd that someone is you.";
+        let i = 0;
+        function typeWriter() {
+            if (i < textToType.length) {
+                document.getElementById("typewriter-text").innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Love Meter Logic
+        let meterStarted = false;
+        function startMeter() {
+            if(meterStarted) return;
+            meterStarted = true;
+            
+            let val = 0;
+            let display = document.getElementById('meter-text-display');
+            let fill = document.getElementById('love-fill');
+            
+            fill.style.height = "100%"; // visually fills heart SVG
+
+            let interval = setInterval(() => {
+                val += Math.floor(Math.random() * 50) + 10;
+                
+                if(val >= 1000) {
+                    val = 1000;
+                    clearInterval(interval);
+                    display.innerText = "1000% !!";
+                    
+                    // Break the meter
+                    document.querySelector('.heart-meter-container').classList.add('broken-meter');
+                    
+                    setTimeout(() => {
+                        document.getElementById('meter-message').style.display = 'block';
+                        confetti({ particleCount: 100, spread: 80, colors: ['#ff4d6d'] });
+                    }, 800);
+                } else {
+                    display.innerText = val + '%';
+                }
+            }, 50);
+        }
+
+        // Reasons I Love You Generator
+        const reasons = [
+            "Because your laugh is my favorite sound.",
+            "Because you make me want to be a better person.",
+            "Because you understand my weirdness.",
+            "Because every time I see you, I fall in love all over again.",
+            "Because of the way you look at me.",
+            "Because you support my dreams.",
+            "Because holding your hand feels like home.",
+            "Because you are my best friend.",
+            "Because you make ordinary days extraordinary.",
+            "Because I simply can't imagine my life without you."
+            // Add more to reach 100 if needed!
+        ];
+        function showReason() {
+            const el = document.getElementById('reason-display');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.innerText = `"${reasons[Math.floor(Math.random() * reasons.length)]}"`;
+                el.style.transition = 'opacity 0.5s';
+                el.style.opacity = 1;
+            }, 300);
+        }
+
+        // Date Generator
+        const dates = ["🍕 Pizza Night", "🎬 Movie Night", "🌅 Sunset Walk", "🍦 Ice Cream Date", "🚗 Long Drive", "☕ Coffee Date", "🏕️ Indoor Picnic", "🎨 Painting Together"];
+        function generateDate() {
+            const el = document.getElementById('date-display');
+            el.style.transform = 'scale(0.8)';
+            setTimeout(() => {
+                el.innerText = dates[Math.floor(Math.random() * dates.length)];
+                el.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                el.style.transform = 'scale(1)';
+                confetti({ particleCount: 50, spread: 40 });
+            }, 200);
+        }
+
+        // Mini Game Logic
+        let gameScore = 0;
+        let gameActive = false;
+        let gameInterval;
+        
+        function startGame() {
+            if(gameActive) return;
+            gameActive = true;
+            gameScore = 0;
+            document.getElementById('score-display').innerText = `Score: 0 / 10`;
+            document.getElementById('game-won-msg').style.display = 'none';
+            document.getElementById('start-game-btn').style.display = 'none';
+            
+            const area = document.getElementById('game-area');
+            area.innerHTML = ''; // clear area
+
+            gameInterval = setInterval(() => {
+                let heart = document.createElement('div');
+                heart.innerText = '❤️';
+                heart.className = 'falling-heart';
+                heart.style.left = Math.random() * 90 + '%';
+                
+                heart.onclick = () => {
+                    if(!gameActive) return;
+                    heart.remove();
+                    gameScore++;
+                    document.getElementById('score-display').innerText = `Score: ${gameScore} / 10`;
+                    
+                    if(gameScore >= 10) {
+                        endGame();
+                    }
+                };
+                
+                area.appendChild(heart);
+                
+                setTimeout(() => {
+                    if(heart.parentNode) heart.remove();
+                }, 3000);
+                
+            }, 600);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameInterval);
+            document.getElementById('game-area').innerHTML = '';
+            document.getElementById('game-won-msg').style.display = 'block';
+            document.getElementById('start-game-btn').style.display = 'inline-block';
+            document.getElementById('start-game-btn').innerText = 'Play Again';
+            confetti({ particleCount: 150, spread: 90, origin: { y: 0.8 } });
+        }
+
+        // Small Confetti for Bucket List
+        function fireConfettiSmall(e) {
+            // Check if becoming checked
+            if(e.currentTarget.classList.contains('checked')) {
+                confetti({
+                    particleCount: 30,
+                    spread: 40,
+                    origin: {
+                        x: e.clientX / window.innerWidth,
+                        y: e.clientY / window.innerHeight
+                    }
+                });
+            }
+        }
+
+        // Secret Ending
+        function triggerSecretEnding() {
+            const final = document.getElementById('final-msg');
+            final.style.display = 'flex';
+            
+            // Continuous fireworks
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 3000 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              // since particles fall down, start a bit higher than random
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+              confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+        }
+
+    </script>
+</body>
+</html>
